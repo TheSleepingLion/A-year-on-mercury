@@ -73,7 +73,7 @@ public class EllipticalOrbit : MonoBehaviour
         lr.positionCount = numNodes+1;
         Vector3[] positions = OrbitNodes.Select(node => node.position).ToArray();
         lr.SetPositions(positions);
-        Debug.Log(OrbitNodes.Select(node => node.position)); //! REMOVE, I JUST WANNA SEE WHAT HAPPENS LOL
+        
     }
 
 
