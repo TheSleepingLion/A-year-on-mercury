@@ -12,6 +12,7 @@ public class MercuryOrbitInterpolator : MonoBehaviour
 
     private EllipticalOrbit.OrbitNode[] orbitNodes;
 
+    public float simluationSpeed = 1f;
 
     void InitializeTargetNodes()
     {
@@ -21,11 +22,11 @@ public class MercuryOrbitInterpolator : MonoBehaviour
         transform.position = currentNode.position;
     }
 
-
-    void OnValidate()
-    {
-        InitializeTargetNodes();        
-    }
+    //
+    // void OnValidate()
+    // {
+    //     InitializeTargetNodes();        
+    // }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -47,11 +48,16 @@ public class MercuryOrbitInterpolator : MonoBehaviour
     {   
         // Every frame, we want to move between current node and target node
         
+
         // We need to figure out how much to increment interpolationPercentage. Since not all nodes are equidistant, the speed depends on 1) the orbital speed at that point, and 2) the distance between them
         float interpolationPeriod = Vector3.Distance(currentNode.position, targetNode.position)    /   currentNode.speed;  // The time it should take to interpolate between the two OrbitNodes. //* Note: since we will end up having a large number of nodes in the end, we can just use the speed from the starting node. It will look janky at low resolutions, but will be fine once we have thousands of nodes in place
 
+        // dt needs to be in years rather than seconds
+        float dt = Time.deltaTime / 3600 / 24 / 365.24f ;
+        Debug.Log(currentNode.speed);
+
         //Increase interpolationPercentage
-        interpolationPercentage += Time.deltaTime / interpolationPeriod; //TODO update this to include speeds and whatnot
+        interpolationPercentage += (dt / interpolationPeriod) * simluationSpeed; 
         
         // If we reach the targetNode, update the current and target nodes with the next node in the array
         while (interpolationPercentage >= 1)

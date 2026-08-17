@@ -19,8 +19,10 @@ public class EllipticalOrbit : MonoBehaviour
         public Vector3 position;
         public float sunDistance;
         public float speed;
+
     }
     public OrbitNode[] OrbitNodes; // This will store information about each point in the orbit so that it doesn't have to be calculated every frame
+
 
     void InitializeOrbit()
     {
@@ -30,8 +32,8 @@ public class EllipticalOrbit : MonoBehaviour
         float semiMinorAxis = semiMajorAxis * Mathf.Sqrt(1 - eccentricity * eccentricity);
         
         //! Here we set x to be major and y to be minor. This needs changing in the general case where orbits may be at some angle to one another
-        float xAxis = semiMajorAxis * 2;
-        float yAxis = semiMinorAxis * 2;
+        float xAxis = semiMajorAxis;
+        float yAxis = semiMinorAxis;
 
 
 
@@ -51,7 +53,16 @@ public class EllipticalOrbit : MonoBehaviour
             Vector3 position = new Vector3(x, y, 0);
 
             // Figure out distance from the sun
-            float sunDistance = Vector3.Distance(transform.position, Sun.transform.position);
+            float sunDistance = Vector3.Distance(position, Sun.transform.position);
+
+            // Calculate the speed the planet should move at this node in AU / Y using Kepler's third law in natural units (T^2 = a^3)
+            float orbitalPeriod = Mathf.Sqrt(Mathf.Pow(sunDistance, 3));
+
+            // Calcualte orbital circumference in AU
+            float circularOrbitalCircumference = 2 * Mathf.PI * sunDistance; // This is the circumference of a circular orbit at this current distance
+
+            // Calculate speed as distance / time
+            float orbitalSpeed = circularOrbitalCircumference / orbitalPeriod;
 
             // Make new instance of OrbitNode
             OrbitNodes[i] = new OrbitNode
@@ -59,7 +70,8 @@ public class EllipticalOrbit : MonoBehaviour
                 index = i,
                 position = position,
                 sunDistance = sunDistance,
-                speed = 1, //TODO Update this to actually calculate the linear speed at that point
+                speed = orbitalSpeed,
+
             };
         }
         // Now set the first and last node to be the same so that the ellipse can get rendered
@@ -67,7 +79,7 @@ public class EllipticalOrbit : MonoBehaviour
 
 
 
-        // Todo: 2) Render those points in the line renderer
+        // Render points
         // Find the line renderer
         LineRenderer lr = GetComponent<LineRenderer>();
         lr.positionCount = numNodes+1;
@@ -81,6 +93,13 @@ public class EllipticalOrbit : MonoBehaviour
 
 
     void OnValidate()
+    {
+        if (Sun == null)
+            return;
+        InitializeOrbit();
+    }
+
+    void Start()
     {
         InitializeOrbit();
     }
