@@ -55,14 +55,9 @@ public class EllipticalOrbit : MonoBehaviour
             // Figure out distance from the sun
             float sunDistance = Vector3.Distance(position, Sun.transform.position);
 
-            // Calculate the speed the planet should move at this node in AU / Y using Kepler's third law in natural units (T^2 = a^3)
-            float orbitalPeriod = Mathf.Sqrt(Mathf.Pow(sunDistance, 3));
 
-            // Calcualte orbital circumference in AU
-            float circularOrbitalCircumference = 2 * Mathf.PI * sunDistance; // This is the circumference of a circular orbit at this current distance
-
-            // Calculate speed as distance / time
-            float orbitalSpeed = circularOrbitalCircumference / orbitalPeriod;
+            // Calculate speed using the vis-viva equation
+            float orbitalSpeed = Mathf.Sqrt(4*Mathf.PI * Mathf.PI * ((2 / sunDistance) - (1 / semiMajorAxis ))); 
 
             // Make new instance of OrbitNode
             OrbitNodes[i] = new OrbitNode

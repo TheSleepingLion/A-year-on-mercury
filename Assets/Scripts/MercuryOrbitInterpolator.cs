@@ -53,7 +53,7 @@ public class MercuryOrbitInterpolator : MonoBehaviour
         float interpolationPeriod = Vector3.Distance(currentNode.position, targetNode.position)    /   currentNode.speed;  // The time it should take to interpolate between the two OrbitNodes. //* Note: since we will end up having a large number of nodes in the end, we can just use the speed from the starting node. It will look janky at low resolutions, but will be fine once we have thousands of nodes in place
 
         // dt needs to be in years rather than seconds
-        float dt = Time.deltaTime / 3600 / 24 / 365.24f ;
+        float dt = Time.deltaTime / 3600 / 24 / 365.24f;
         Debug.Log(currentNode.speed);
 
         //Increase interpolationPercentage
