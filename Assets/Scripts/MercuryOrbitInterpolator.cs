@@ -1,0 +1,69 @@
+using UnityEngine;
+
+public class MercuryOrbitInterpolator : MonoBehaviour
+{
+
+    public EllipticalOrbit MercuryOrbit; // This is a reference to the script that manages the orbit itself
+
+    private EllipticalOrbit.OrbitNode currentNode;
+    private EllipticalOrbit.OrbitNode targetNode;
+
+    private float interpolationPercentage = 0f;
+
+    private EllipticalOrbit.OrbitNode[] orbitNodes;
+
+
+    void InitializeTargetNodes()
+    {
+        orbitNodes = MercuryOrbit.OrbitNodes; // get the orbit nodes from the orbit script in the orbit gameobject
+        currentNode = orbitNodes[0]; // start off at one point
+        targetNode = orbitNodes[1]; 
+        transform.position = currentNode.position;
+    }
+
+
+    void OnValidate()
+    {
+        InitializeTargetNodes();        
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        InitializeTargetNodes();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Move();
+    }
+
+
+
+
+    // This method handles the interpolation between orbit nodes
+    void Move()
+    {   
+        // Every frame, we want to move between current node and target node
+        
+        // We need to figure out how much to increment interpolationPercentage. Since not all nodes are equidistant, the speed depends on 1) the orbital speed at that point, and 2) the distance between them
+        float interpolationPeriod = Vector3.Distance(currentNode.position, targetNode.position)    /   currentNode.speed;  // The time it should take to interpolate between the two OrbitNodes. //* Note: since we will end up having a large number of nodes in the end, we can just use the speed from the starting node. It will look janky at low resolutions, but will be fine once we have thousands of nodes in place
+
+        //Increase interpolationPercentage
+        interpolationPercentage += Time.deltaTime / interpolationPeriod; //TODO update this to include speeds and whatnot
+        
+        // If we reach the targetNode, update the current and target nodes with the next node in the array
+        while (interpolationPercentage >= 1)
+        {
+            interpolationPercentage -= 1;
+            currentNode = targetNode;
+            targetNode = orbitNodes[targetNode.index + 1];
+        }
+        
+        
+        transform.position = Vector3.Lerp(currentNode.position, targetNode.position, interpolationPercentage);
+    }
+
+
+}

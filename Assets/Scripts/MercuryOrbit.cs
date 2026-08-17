@@ -7,7 +7,7 @@ public class MercuryOrbit : MonoBehaviour
     private float gravitationalConstant = 1f; // Gravitational constant in m^3 kg^-1 s^-2
     
     public float mercuryMass = 3.3011e23f; // Mass of Mercury in kilograms
-
+    public Vector3 velocity = new Vector3(1, 0, 0); // Velocity of Mercury in m/s
 
     float GetDistance(GameObject body)  //function to get distance to an arbitrary body
     {
@@ -21,7 +21,7 @@ public class MercuryOrbit : MonoBehaviour
         float sunMass = body.GetComponent<SunScript>().mass;
         float mercuryMass = this.mercuryMass; // Mass of Mercury in kilograms
         float forceMagnitude = (gravitationalConstant * sunMass * mercuryMass) / (distance * distance);
-        Debug.Log(forceMagnitude);
+        
         Vector3 direction = (body.transform.position - transform.position).normalized;
         return direction * forceMagnitude;
     }
@@ -29,7 +29,7 @@ public class MercuryOrbit : MonoBehaviour
     void UpdatePosition(Vector3 netForce) //function to update position of Mercury based on net force and time step
     {
         Vector3 acceleration = netForce / mercuryMass; // F = ma => a = F/m
-        Vector3 velocity = acceleration * Time.deltaTime; // v = at
+        velocity += acceleration * Time.deltaTime; // v = at
         
         transform.position += velocity * Time.deltaTime; // s = vt
     }
@@ -51,8 +51,7 @@ public class MercuryOrbit : MonoBehaviour
     {
         //First, figure out how far the sun is from us
         Vector3 netForce = CalculateGravitationalForce(sun);
-        Debug.Log("Net Force on Mercury: " + netForce);
         UpdatePosition(netForce);
-
+        
     }
 }
