@@ -32,6 +32,7 @@ public class MercuryOrbitInterpolator : MonoBehaviour
     void Start()
     {
         InitializeTargetNodes();
+        SetTrailTime();
     }
 
     // Update is called once per frame
@@ -40,6 +41,22 @@ public class MercuryOrbitInterpolator : MonoBehaviour
         Move();
     }
 
+
+    // The trail time needs to be right so that at any speed, exactly a third? of the trail is visible
+    void SetTrailTime()
+    {
+        // Get the orbital period from the semi major axis using kepler's 3rd law in natural units
+        float orbitalPeriod = Mathf.Sqrt(Mathf.Pow(MercuryOrbit.semiMajorAxis, 3));  // this is in years
+        // we want the number of seconds in a chunk of the orbit given by orbit_percentage
+        float orbitTrailPercentage = 0.333f; //the amount of the orbit we want covered by planetary trails
+
+        //convert orbital period to seconds
+        orbitalPeriod = orbitalPeriod * 365.25f * 24 * 3600;
+        
+        TrailRenderer tr = GetComponent<TrailRenderer>();
+        tr.time = orbitalPeriod * orbitTrailPercentage / simluationSpeed; 
+
+    }
 
 
 
@@ -69,6 +86,8 @@ public class MercuryOrbitInterpolator : MonoBehaviour
         
         
         transform.position = Vector3.Lerp(currentNode.position, targetNode.position, interpolationPercentage);
+
+        
     }
 
 
