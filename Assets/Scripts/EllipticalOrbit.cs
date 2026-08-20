@@ -33,7 +33,7 @@ public class EllipticalOrbit : MonoBehaviour
         
         //! Here we set x to be major and y to be minor. This needs changing in the general case where orbits may be at some angle to one another
         float xAxis = semiMajorAxis;
-        float yAxis = semiMinorAxis;
+        float zAxis = semiMinorAxis;
 
 
 
@@ -49,8 +49,8 @@ public class EllipticalOrbit : MonoBehaviour
 
             // Calculate x and y positions relative to our current position
             float x = transform.position.x + Mathf.Cos(alpha) * xAxis;
-            float y = transform.position.y + Mathf.Sin(alpha) * yAxis;
-            Vector3 position = new Vector3(x, y, 0);
+            float z = transform.position.z + Mathf.Sin(alpha) * zAxis;
+            Vector3 position = new Vector3(x, 0, z);
 
             // Figure out distance from the sun
             float sunDistance = Vector3.Distance(position, Sun.transform.position);
