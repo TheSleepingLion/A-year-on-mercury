@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class MercuryOrbitInterpolator : MonoBehaviour
@@ -13,6 +14,11 @@ public class MercuryOrbitInterpolator : MonoBehaviour
     private EllipticalOrbit.OrbitNode[] orbitNodes;
 
     public float simluationSpeed = 1f;
+
+    public float siderealRrotationPeriod = 1f; // This should be in Earth days
+
+    [SerializeField]
+    private float simulatedDays = 0f;
 
     void InitializeTargetNodes()
     {
@@ -39,6 +45,8 @@ public class MercuryOrbitInterpolator : MonoBehaviour
     void Update()
     {
         Move();
+        RotatePlanet();
+        simulatedDays += Time.deltaTime * simluationSpeed / 3600 / 24;
     }
 
 
@@ -88,6 +96,15 @@ public class MercuryOrbitInterpolator : MonoBehaviour
         transform.position = Vector3.Lerp(currentNode.position, targetNode.position, interpolationPercentage);
 
         
+    }
+
+
+    private void RotatePlanet()
+    {
+        float siderealOrbitPeriodSeconds = siderealRrotationPeriod * 24 * 3600;
+        float anglePerSecond = 360 / siderealOrbitPeriodSeconds * simluationSpeed;
+
+        transform.Rotate(new Vector3(0, -anglePerSecond * Time.deltaTime , 0));
     }
 
 
