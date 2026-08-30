@@ -79,7 +79,7 @@ public class MercuryOrbitInterpolator : MonoBehaviour
 
         // dt needs to be in years rather than seconds
         float dt = Time.deltaTime / 3600 / 24 / 365.24f;
-        Debug.Log(currentNode.speed);
+        // Debug.Log(currentNode.speed);
 
         //Increase interpolationPercentage
         interpolationPercentage += (dt / interpolationPeriod) * simluationSpeed; 
