@@ -21,7 +21,7 @@ public class RealSunPositioner : MonoBehaviour
 
         //Figure out what direction this object should be in
         Vector3 SunDirection = GetSunDirection(azimuth, altitude);
-        Debug.Log($"Azimuth: {azimuth},     Altitude: {altitude}");
+        // Debug.Log($"Azimuth: {azimuth},     Altitude: {altitude}");
         //Position us there
         transform.localPosition = SunDirection * realSunRadius;
 

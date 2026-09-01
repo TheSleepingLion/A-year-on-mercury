@@ -12,4 +12,4 @@ EditorBuildSettings:
     path: Assets/Scenes/EllipticalOrbit.unity
     guid: 77dd3a12c1a7945449fd2cfee3ae5663
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 75d3efa2f84d36e429d1a1b75af29a33, type: 3}
