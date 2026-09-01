@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
     }
     void FixedUpdate()
     {
-        rigidbody.linearVelocity = new Vector3(moveDirection.x * moveSpeed, 0, moveDirection.y * moveSpeed);
+        rigidbody.linearVelocity = new Vector3(moveDirection.x * moveSpeed, 0, moveDirection.y * moveSpeed);  
     }
 
 

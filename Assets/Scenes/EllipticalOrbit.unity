@@ -271,7 +271,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 171981358}
   lookActionReference: {fileID: 8932924318456487909, guid: 75d3efa2f84d36e429d1a1b75af29a33, type: 3}
-  sensitivity: 0.5
+  sensitivity: 0.2
 --- !u!1 &171981358
 GameObject:
   m_ObjectHideFlags: 0
